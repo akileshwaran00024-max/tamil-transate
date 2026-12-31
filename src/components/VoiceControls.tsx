@@ -34,12 +34,12 @@ export function VoiceControls({
   const isTa = uiLang === "ta";
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-5 border-b border-[#E4E7EC]">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-5 border-b border-[#232E52]">
       {/* Voice Selection */}
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="voice-select"
-          className="text-xs font-medium text-[#475467]"
+          className="text-xs font-medium text-[#B8C2DC]"
         >
           {isTa ? "குரல் (Voice)" : "Voice"}
         </label>
@@ -47,10 +47,10 @@ export function VoiceControls({
           id="voice-select"
           value={voice}
           onChange={(e) => onVoiceChange(e.target.value as VoiceId)}
-          className="h-10 w-full rounded-lg border border-[#D0D5DD] bg-white px-3 text-sm text-[#111827] focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15"
+          className="h-10 w-full rounded-lg border border-[#2C3863] bg-[#0B1226] px-3 text-sm text-[#F7F3E9] focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/20"
         >
           {VOICE_OPTIONS.map((v) => (
-            <option key={v.id} value={v.id}>
+            <option key={v.id} value={v.id} className="bg-[#0F162D] text-[#F7F3E9]">
               {isTa ? `${v.labelTa} · ${v.name}` : `${v.name} — ${v.descEn}`}
             </option>
           ))}
@@ -61,7 +61,7 @@ export function VoiceControls({
       <div className="flex flex-col gap-1.5">
         <label
           htmlFor="style-select"
-          className="text-xs font-medium text-[#475467]"
+          className="text-xs font-medium text-[#B8C2DC]"
         >
           {isTa ? "பேசும் முறை (Tone)" : "Speaking style"}
         </label>
@@ -69,10 +69,10 @@ export function VoiceControls({
           id="style-select"
           value={styleId}
           onChange={(e) => onStyleChange(e.target.value)}
-          className="h-10 w-full rounded-lg border border-[#D0D5DD] bg-white px-3 text-sm text-[#111827] focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15"
+          className="h-10 w-full rounded-lg border border-[#2C3863] bg-[#0B1226] px-3 text-sm text-[#F7F3E9] focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/20"
         >
           {STYLE_OPTIONS.map((s) => (
-            <option key={s.id} value={s.id}>
+            <option key={s.id} value={s.id} className="bg-[#0F162D] text-[#F7F3E9]">
               {isTa ? s.labelTa : s.labelEn}
             </option>
           ))}
@@ -82,17 +82,17 @@ export function VoiceControls({
       {/* Speech Script Mode */}
       {showScriptMode && onScriptModeChange ? (
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-medium text-[#475467]">
+          <span className="text-xs font-medium text-[#B8C2DC]">
             {isTa ? "வாய்ஸ் ஓவர் மொழி" : "Voiceover script"}
           </span>
-          <div className="flex h-10 items-center rounded-lg bg-[#F1F3F6] p-1">
+          <div className="flex h-10 items-center rounded-lg border border-[#232E52] bg-[#0B1226] p-1">
             <button
               type="button"
               onClick={() => onScriptModeChange("tamil")}
               className={`flex-1 h-full rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 scriptMode === "tamil"
-                  ? "bg-white text-[#111827] shadow-xs"
-                  : "text-[#475467] hover:text-[#111827]"
+                  ? "bg-[#D4AF37] text-[#0A0F1F]"
+                  : "text-[#B8C2DC] hover:text-[#F7F3E9]"
               }`}
             >
               தமிழ்
@@ -102,8 +102,8 @@ export function VoiceControls({
               onClick={() => onScriptModeChange("tanglish")}
               className={`flex-1 h-full rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 scriptMode === "tanglish"
-                  ? "bg-white text-[#111827] shadow-xs"
-                  : "text-[#475467] hover:text-[#111827]"
+                  ? "bg-[#D4AF37] text-[#0A0F1F]"
+                  : "text-[#B8C2DC] hover:text-[#F7F3E9]"
               }`}
             >
               Tanglish
@@ -114,7 +114,7 @@ export function VoiceControls({
 
       {/* Authentic Tamil Pronunciation Toggle */}
       <div className="flex flex-col gap-1.5 justify-end">
-        <span className="text-xs font-medium text-[#475467]">
+        <span className="text-xs font-medium text-[#B8C2DC]">
           {isTa ? "உச்சரிப்பு" : "Pronunciation"}
         </span>
         <button
@@ -123,8 +123,8 @@ export function VoiceControls({
           aria-pressed={nativeTamilAccent}
           className={`flex h-10 w-full items-center justify-between rounded-lg border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
             nativeTamilAccent
-              ? "border-[#1D4ED8]/30 bg-[#EFF6FF] text-[#1D4ED8]"
-              : "border-[#D0D5DD] bg-white text-[#475467] hover:bg-[#F8F9FB]"
+              ? "border-[#D4AF37]/45 bg-[#D4AF37]/12 text-[#F0D27A]"
+              : "border-[#2C3863] bg-[#0B1226] text-[#B8C2DC] hover:border-[#D4AF37]/30 hover:text-[#F7F3E9]"
           }`}
         >
           <span className="truncate">

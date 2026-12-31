@@ -136,17 +136,17 @@ export function VideoMonitor({
   };
 
   return (
-    <div className="flex flex-col rounded-xl border border-[#E4E7EC] bg-white p-5">
+    <div className="flex flex-col rounded-xl border border-[#D4AF37]/20 bg-[#121B36] p-5 shadow-[0_12px_36px_rgba(0,0,0,0.28)]">
       {/* Monitor Header */}
       <div className="flex items-center justify-between gap-3 pb-4">
-        <div className="flex items-center gap-1 rounded-lg bg-[#F1F3F6] p-1">
+        <div className="flex items-center gap-1 rounded-lg border border-[#232E52] bg-[#0B1226] p-1">
           <button
             type="button"
             onClick={() => onPreviewModeChange("original")}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               previewMode === "original"
-                ? "bg-white text-[#111827] shadow-xs"
-                : "text-[#475467] hover:text-[#111827]"
+                ? "bg-[#D4AF37] text-[#0A0F1F] font-semibold"
+                : "text-[#B8C2DC] hover:text-[#F7F3E9]"
             }`}
           >
             {isTa ? "அசல் வீடியோ" : "Original"}
@@ -157,10 +157,10 @@ export function VideoMonitor({
             onClick={() => onPreviewModeChange("dubbed")}
             className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
               !dubbed
-                ? "cursor-not-allowed text-[#98A2B3]"
+                ? "cursor-not-allowed text-[#6B79A3]"
                 : previewMode === "dubbed"
-                  ? "bg-white text-[#1D4ED8] shadow-xs cursor-pointer"
-                  : "text-[#475467] hover:text-[#111827] cursor-pointer"
+                  ? "bg-[#D4AF37] text-[#0A0F1F] font-semibold cursor-pointer"
+                  : "text-[#B8C2DC] hover:text-[#F7F3E9] cursor-pointer"
             }`}
           >
             {isTa ? "வாய்ஸ் ஓவர் வீடியோ" : "Dubbed"}
@@ -171,7 +171,7 @@ export function VideoMonitor({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-2.5 py-1.5 text-xs font-medium text-[#344054] hover:bg-[#F8F9FB] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#2C3863] bg-[#0B1226] px-2.5 py-1.5 text-xs font-medium text-[#C8D0E4] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>{isTa ? "மாற்று" : "Replace"}</span>
@@ -198,19 +198,19 @@ export function VideoMonitor({
           onDrop={handleDrop}
           className={`flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-14 text-center transition-colors min-h-[420px] ${
             dragging
-              ? "border-[#1D4ED8] bg-[#EFF6FF]"
-              : "border-[#D0D5DD] bg-[#F8F9FB]"
+              ? "border-[#D4AF37] bg-[#D4AF37]/10"
+              : "border-[#D4AF37]/30 bg-[#0B1226]"
           }`}
         >
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white border border-[#E4E7EC] text-[#1D4ED8]">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-[#D4AF37]/35 bg-[#121B36] text-[#F0D27A]">
             <Film className="h-6 w-6" />
           </div>
-          <h3 className="text-base font-semibold text-[#111827]">
+          <h3 className="font-display text-lg font-semibold text-[#F7F3E9]">
             {isTa
               ? "உங்கள் வீடியோவை பதிவேற்றவும்"
               : "Upload a video to start"}
           </h3>
-          <p className="mt-1.5 max-w-[260px] text-xs leading-relaxed text-[#475467]">
+          <p className="mt-1.5 max-w-[260px] text-xs leading-relaxed text-[#94A0C2]">
             {isTa
               ? "MP4, WebM அல்லது MOV (அதிகபட்சம் 60 MB). வீடியோவில் உள்ள கேப்சன்களை AI தானாகப் படிக்கும்."
               : "MP4, WebM, or MOV up to 60 MB. On-screen captions are extracted automatically."}
@@ -221,7 +221,7 @@ export function VideoMonitor({
               type="button"
               disabled={uploading}
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 text-sm font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60 transition-colors cursor-pointer"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-4 text-sm font-semibold text-[#0A0F1F] hover:bg-[#E5C158] disabled:opacity-60 transition-colors cursor-pointer"
             >
               <Upload className="h-4 w-4" />
               <span>
@@ -239,7 +239,7 @@ export function VideoMonitor({
               type="button"
               disabled={uploading}
               onClick={onLoadSample}
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#D0D5DD] bg-white px-4 text-sm font-medium text-[#111827] hover:bg-[#F1F3F6] disabled:opacity-60 transition-colors cursor-pointer"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-[#2C3863] bg-[#121B36] px-4 text-sm font-medium text-[#F7F3E9] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] disabled:opacity-60 transition-colors cursor-pointer"
             >
               <Play className="h-3.5 w-3.5" />
               <span>
@@ -250,7 +250,7 @@ export function VideoMonitor({
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          <div className="relative mx-auto w-full max-w-[330px] overflow-hidden rounded-xl bg-[#0F172A] aspect-[9/16]">
+          <div className="relative mx-auto w-full max-w-[330px] overflow-hidden rounded-xl border border-[#232E52] bg-[#060914] aspect-[9/16]">
             <video
               ref={videoRef}
               src={activeSrc}
@@ -285,7 +285,7 @@ export function VideoMonitor({
                 onClick={togglePlay}
                 className="absolute inset-0 flex items-center justify-center bg-black/15 hover:bg-black/25 transition-colors cursor-pointer"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white/95 text-[#111827] shadow-sm">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[#D4AF37]/60 bg-[#0A0F1F]/90 text-[#F0D27A] shadow-lg">
                   <Play className="h-5 w-5 translate-x-0.5" />
                 </span>
               </button>
@@ -295,7 +295,7 @@ export function VideoMonitor({
           {/* Playback Controls & Timeline */}
           <div className="flex flex-col gap-2 pt-1">
             {/* Segment Markers Bar */}
-            <div className="relative h-2 w-full rounded-full bg-[#F1F3F6] overflow-hidden">
+            <div className="relative h-2 w-full rounded-full bg-[#232E52] overflow-hidden">
               {duration > 0
                 ? segments.map((seg) => {
                     const left = (seg.startTime / duration) * 100;
@@ -312,7 +312,7 @@ export function VideoMonitor({
                           width: `${Math.min(100 - left, width)}%`,
                         }}
                         className={`absolute inset-y-0 rounded-full transition-colors ${
-                          isActive ? "bg-[#1D4ED8]" : "bg-[#93C5FD]"
+                          isActive ? "bg-[#D4AF37]" : "bg-[#D4AF37]/40"
                         }`}
                       />
                     );
@@ -325,7 +325,7 @@ export function VideoMonitor({
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? "Pause" : "Play"}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E7EC] bg-white text-[#111827] hover:bg-[#F8F9FB] cursor-pointer shrink-0"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2C3863] bg-[#0B1226] text-[#F0D27A] hover:border-[#D4AF37]/60 hover:bg-[#172248] cursor-pointer shrink-0 transition-colors"
               >
                 {isPlaying ? (
                   <Pause className="h-4 w-4" />
@@ -346,10 +346,10 @@ export function VideoMonitor({
                   if (videoRef.current) videoRef.current.currentTime = val;
                 }}
                 aria-label="Seek timeline"
-                className="h-1.5 flex-1 accent-[#1D4ED8] cursor-pointer"
+                className="h-1.5 flex-1 accent-[#D4AF37] cursor-pointer"
               />
 
-              <span className="font-mono text-[11px] text-[#475467] tabular-nums whitespace-nowrap shrink-0">
+              <span className="font-mono text-[11px] text-[#B8C2DC] tabular-nums whitespace-nowrap shrink-0">
                 {formatTime(currentTime)} / {formatTime(duration)}
               </span>
 
@@ -357,7 +357,7 @@ export function VideoMonitor({
                 type="button"
                 onClick={() => setIsMuted((m) => !m)}
                 aria-label={isMuted ? "Unmute" : "Mute"}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E7EC] bg-white text-[#475467] hover:text-[#111827] cursor-pointer shrink-0"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#2C3863] bg-[#0B1226] text-[#B8C2DC] hover:border-[#D4AF37]/50 hover:text-[#F7F3E9] cursor-pointer shrink-0 transition-colors"
               >
                 {isMuted ? (
                   <VolumeX className="h-4 w-4" />
@@ -368,16 +368,16 @@ export function VideoMonitor({
             </div>
 
             {/* Quiet unboxed metadata line */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F1F3F6] text-xs text-[#667085]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#232E52] text-xs text-[#94A0C2]">
               <div className="flex items-center gap-1.5 truncate max-w-[230px]">
-                <span className="truncate font-medium text-[#344054]">
+                <span className="truncate font-medium text-[#C8D0E4]">
                   {video.fileName}
                 </span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true" className="text-[#6B79A3]">·</span>
                 <span className="font-mono tabular-nums">
                   {video.width}×{video.height}
                 </span>
-                <span aria-hidden="true">·</span>
+                <span aria-hidden="true" className="text-[#6B79A3]">·</span>
                 <span className="font-mono tabular-nums">
                   {formatBytes(video.sizeBytes)}
                 </span>
@@ -386,7 +386,7 @@ export function VideoMonitor({
               <button
                 type="button"
                 onClick={() => setShowOverlay((s) => !s)}
-                className="text-xs font-medium text-[#1D4ED8] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                className="text-xs font-medium text-[#F0D27A] hover:text-[#E5C158] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {showOverlay
                   ? isTa
@@ -400,9 +400,9 @@ export function VideoMonitor({
 
             {/* Download strip when dubbed video exists */}
             {dubbed ? (
-              <div className="mt-1 flex flex-col gap-2.5 pt-3 border-t border-[#E4E7EC]">
-                <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-[#475467]">
-                  <span className="font-medium text-[#059669]">
+              <div className="mt-1 flex flex-col gap-2.5 pt-3 border-t border-[#232E52]">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 text-[11px] text-[#94A0C2]">
+                  <span className="font-medium text-[#34D399]">
                     {dubbed.backupReady
                       ? isTa
                         ? "MP4 சரிபார்க்கப்பட்டு சேமிக்கப்பட்டது"
@@ -411,7 +411,7 @@ export function VideoMonitor({
                         ? "பதிவிறக்கத் தயார்"
                         : "Ready to download"}
                   </span>
-                  <span className="font-mono tabular-nums text-[#667085]">
+                  <span className="font-mono tabular-nums text-[#8E9BBF]">
                     {dubbed.width}×{dubbed.height} · 48kHz AAC ·{" "}
                     {formatBytes(dubbed.fileSizeBytes)}
                   </span>
@@ -422,7 +422,7 @@ export function VideoMonitor({
                     type="button"
                     disabled={downloadingVideo}
                     onClick={onDownloadVideo}
-                    className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#059669] px-3 text-xs font-medium text-white hover:bg-[#047857] disabled:opacity-65 transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-lg bg-[#0D7A5F] px-3 text-xs font-semibold text-[#F7F3E9] hover:bg-[#0F8F6E] disabled:opacity-65 transition-colors whitespace-nowrap cursor-pointer"
                   >
                     {downloadingVideo ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -449,7 +449,7 @@ export function VideoMonitor({
                     type="button"
                     disabled={downloadingWav}
                     onClick={onDownloadWav}
-                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[#D0D5DD] bg-white px-3 text-xs font-medium text-[#111827] hover:bg-[#F8F9FB] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border border-[#2C3863] bg-[#0B1226] px-3 text-xs font-medium text-[#F7F3E9] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {downloadingWav ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -461,7 +461,7 @@ export function VideoMonitor({
                 <a
                   href={getDirectMp4DownloadUrl(dubbed.videoUrl, dubbed.quality)}
                   download={`kuralstudio-voiceover-${dubbed.quality}-${dubbed.jobId.slice(0, 8)}.mp4`}
-                  className="text-center text-[11px] text-[#475467] hover:text-[#1D4ED8] hover:underline transition-colors"
+                  className="text-center text-[11px] text-[#94A0C2] hover:text-[#E5C158] hover:underline transition-colors"
                 >
                   {isTa
                     ? "பதிவிறக்கம் ஆகவில்லையா? நேரடி MP4 இணைப்பை அழுத்தவும்"

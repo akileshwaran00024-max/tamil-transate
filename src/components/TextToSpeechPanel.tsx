@@ -205,7 +205,7 @@ export function TextToSpeechPanel({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Main TTS Editor */}
-      <div className="lg:col-span-8 rounded-xl border border-[#E4E7EC] bg-white p-6">
+      <div className="lg:col-span-8 rounded-xl border border-[#D4AF37]/20 bg-[#121B36] p-6 shadow-[0_12px_36px_rgba(0,0,0,0.28)]">
         <VoiceControls
           uiLang={uiLang}
           voice={voice}
@@ -219,7 +219,7 @@ export function TextToSpeechPanel({
 
         {/* Sample presets */}
         <div className="flex flex-wrap items-center gap-2 pt-5 pb-3">
-          <span className="text-xs font-medium text-[#667085]">
+          <span className="text-xs font-medium text-[#94A0C2]">
             {isTa ? "மாதிரி வரிகள்:" : "Presets:"}
           </span>
           {SAMPLE_PROMPTS.map((preset) => (
@@ -229,7 +229,7 @@ export function TextToSpeechPanel({
               onClick={() =>
                 setText(isTa ? preset.tamil : preset.tanglish)
               }
-              className="rounded-md border border-[#E4E7EC] bg-[#F8F9FB] px-2.5 py-1 text-xs font-medium text-[#344054] hover:border-[#1D4ED8]/40 hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="rounded-md border border-[#2C3863] bg-[#0B1226] px-2.5 py-1 text-xs font-medium text-[#C8D0E4] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {isTa ? preset.labelTa : preset.labelEn}
             </button>
@@ -247,7 +247,7 @@ export function TextToSpeechPanel({
                 ? "தமிழ் அல்லது Tanglish வரிகளை இங்கே தட்டச்சு செய்யவும் அல்லது ஒட்டவும்..."
                 : "Type or paste Tamil or Tanglish script here..."
             }
-            className="w-full rounded-xl border border-[#D0D5DD] bg-white p-4 text-[15px] leading-relaxed text-[#111827] placeholder:text-[#98A2B3] focus:border-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/15"
+            className="w-full rounded-xl border border-[#2C3863] bg-[#0B1226] p-4 text-[15px] leading-relaxed text-[#F7F3E9] placeholder:text-[#6B79A3] focus:border-[#D4AF37] focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/25"
           />
 
           <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
@@ -256,7 +256,7 @@ export function TextToSpeechPanel({
                 type="button"
                 disabled={converting || !text.trim()}
                 onClick={() => handleConvert("to-tamil")}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#D0D5DD] bg-white px-2.5 text-xs font-medium text-[#344054] hover:bg-[#F8F9FB] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#2C3863] bg-[#0B1226] px-2.5 text-xs font-medium text-[#C8D0E4] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <ArrowLeftRight className="h-3.5 w-3.5" />
                 <span>{isTa ? "தமிழ் எழுத்துக்கு மாற்று" : "Convert to Tamil"}</span>
@@ -265,7 +265,7 @@ export function TextToSpeechPanel({
                 type="button"
                 disabled={converting || !text.trim()}
                 onClick={() => handleConvert("to-tanglish")}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#D0D5DD] bg-white px-2.5 text-xs font-medium text-[#344054] hover:bg-[#F8F9FB] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#2C3863] bg-[#0B1226] px-2.5 text-xs font-medium text-[#C8D0E4] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <ArrowLeftRight className="h-3.5 w-3.5" />
                 <span>{isTa ? "Tanglish-க்கு மாற்று" : "Convert to Tanglish"}</span>
@@ -274,12 +274,12 @@ export function TextToSpeechPanel({
                 type="button"
                 disabled={converting || !text.trim()}
                 onClick={() => handleConvert("polish-spoken")}
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#D0D5DD] bg-white px-2.5 text-xs font-medium text-[#344054] hover:bg-[#F8F9FB] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#2C3863] bg-[#0B1226] px-2.5 text-xs font-medium text-[#C8D0E4] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 <span>{isTa ? "பேச்சு நடை சீரமை" : "Polish for speech"}</span>
               </button>
             </div>
-            <span className="font-mono text-xs text-[#667085] tabular-nums">
+            <span className="font-mono text-xs text-[#94A0C2] tabular-nums">
               {text.length} / 3500
             </span>
           </div>
@@ -288,7 +288,7 @@ export function TextToSpeechPanel({
         {error ? (
           <div
             role="alert"
-            className="mt-4 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#B91C1C]"
+            className="mt-4 rounded-lg border border-[#E11D48]/40 bg-[#3B0D1D] px-4 py-3 text-xs text-[#FECDD3]"
           >
             {error}
           </div>
@@ -300,7 +300,7 @@ export function TextToSpeechPanel({
             type="button"
             disabled={loading || !text.trim()}
             onClick={handleGenerate}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-6 text-sm font-medium text-white hover:bg-[#1E40AF] disabled:opacity-60 transition-colors cursor-pointer"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-6 text-sm font-semibold text-[#0A0F1F] hover:bg-[#E5C158] disabled:opacity-60 transition-colors cursor-pointer"
           >
             {loading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -325,7 +325,7 @@ export function TextToSpeechPanel({
                 onClick={() =>
                   triggerBlobDownload(audioUrl, "kuralstudio-voiceover.wav")
                 }
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#D0D5DD] bg-white px-4 text-sm font-medium text-[#111827] hover:bg-[#F8F9FB] transition-colors cursor-pointer"
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#2C3863] bg-[#0B1226] px-4 text-sm font-medium text-[#F7F3E9] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] transition-colors cursor-pointer"
               >
                 <Download className="h-4 w-4" />
                 <span>WAV</span>
@@ -334,7 +334,7 @@ export function TextToSpeechPanel({
                 type="button"
                 disabled={mp3Loading}
                 onClick={handleDownloadMp3}
-                className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#D0D5DD] bg-white px-4 text-sm font-medium text-[#111827] hover:bg-[#F8F9FB] disabled:opacity-60 transition-colors cursor-pointer"
+                className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#2C3863] bg-[#0B1226] px-4 text-sm font-medium text-[#F7F3E9] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] disabled:opacity-60 transition-colors cursor-pointer"
               >
                 {mp3Loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -349,7 +349,7 @@ export function TextToSpeechPanel({
 
         {/* Output Audio Player */}
         {audioUrl ? (
-          <div className="mt-6 pt-5 border-t border-[#E4E7EC]">
+          <div className="mt-6 pt-5 border-t border-[#232E52]">
             <audio
               ref={audioRef}
               src={audioUrl}
@@ -368,7 +368,7 @@ export function TextToSpeechPanel({
               <button
                 type="button"
                 onClick={togglePlay}
-                className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F172A] text-white hover:bg-[#1E293B] cursor-pointer shrink-0"
+                className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D4AF37] text-[#0A0F1F] hover:bg-[#E5C158] cursor-pointer shrink-0 transition-colors"
               >
                 {isPlaying ? (
                   <Pause className="h-4 w-4" />
@@ -389,17 +389,17 @@ export function TextToSpeechPanel({
                   if (audioRef.current) audioRef.current.currentTime = val;
                 }}
                 aria-label="Audio playback progress"
-                className="h-1.5 flex-1 accent-[#1D4ED8] cursor-pointer"
+                className="h-1.5 flex-1 accent-[#D4AF37] cursor-pointer"
               />
 
-              <span className="font-mono text-xs text-[#475467] tabular-nums whitespace-nowrap shrink-0">
+              <span className="font-mono text-xs text-[#B8C2DC] tabular-nums whitespace-nowrap shrink-0">
                 {formatTime(currentTime)} / {formatTime(duration)}
               </span>
             </div>
 
             {spokenUsed && spokenUsed !== text.trim() ? (
-              <p className="mt-3 text-xs text-[#667085] leading-relaxed">
-                <span className="font-medium text-[#475467]">
+              <p className="mt-3 text-xs text-[#94A0C2] leading-relaxed">
+                <span className="font-medium text-[#F0D27A]">
                   {isTa ? "தமிழ் உச்சரிப்பு உரை:" : "Spoken Tamil phonetics used:"}
                 </span>{" "}
                 {spokenUsed}
@@ -410,20 +410,20 @@ export function TextToSpeechPanel({
       </div>
 
       {/* Live Reel Caption Card Preview */}
-      <div className="lg:col-span-4 rounded-xl border border-[#E4E7EC] bg-white p-5">
-        <div className="flex items-center justify-between pb-3 text-xs text-[#667085]">
-          <span className="font-medium text-[#344054]">
+      <div className="lg:col-span-4 rounded-xl border border-[#D4AF37]/20 bg-[#121B36] p-5 shadow-[0_12px_36px_rgba(0,0,0,0.28)]">
+        <div className="flex items-center justify-between pb-3 text-xs text-[#94A0C2]">
+          <span className="font-medium text-[#C8D0E4]">
             {isTa ? "ரீல் கேப்சன் முன்னோட்டம்" : "Reel caption preview"}
           </span>
           <span className="font-mono tabular-nums">9:16</span>
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-[280px] flex-col justify-between overflow-hidden rounded-xl border border-[#E4E7EC] bg-[#EEF2FF] p-5 aspect-[9/16]">
+        <div className="relative mx-auto flex w-full max-w-[280px] flex-col justify-between overflow-hidden rounded-xl border border-[#D4AF37]/30 bg-gradient-to-b from-[#172248] via-[#101833] to-[#0A0F1F] p-5 aspect-[9/16]">
           <div className="text-center">
-            <p className="text-xs font-semibold text-[#1E3A8A]">
+            <p className="text-xs font-semibold text-[#F0D27A]">
               #TamilCreatorVoice
             </p>
-            <p className="mt-1 font-mono text-[11px] text-[#475467] tabular-nums">
+            <p className="mt-1 font-mono text-[11px] text-[#B8C2DC] tabular-nums">
               {voice} · {isPlaying ? "Speaking" : audioUrl ? "Ready" : "Preview"}
             </p>
           </div>
@@ -438,15 +438,15 @@ export function TextToSpeechPanel({
                     transitionDelay: `${i * 30}ms`,
                   }}
                   className={`w-2 rounded-full transition-all duration-200 ${
-                    isPlaying ? "bg-[#1D4ED8]" : "bg-[#93C5FD]"
+                    isPlaying ? "bg-[#D4AF37]" : "bg-[#D4AF37]/35"
                   }`}
                 />
               ))}
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#111827]/15 bg-white px-4 py-3.5 shadow-sm">
-            <p className="text-center text-xs font-semibold leading-snug text-[#111827] line-clamp-4">
+          <div className="rounded-xl border border-[#D4AF37]/35 bg-[#0B1226]/95 px-4 py-3.5 shadow-md">
+            <p className="text-center text-xs font-semibold leading-snug text-[#F7F3E9] line-clamp-4">
               {text.trim() ||
                 (isTa
                   ? "உங்கள் கேப்சன் இங்கே தோன்றும்..."

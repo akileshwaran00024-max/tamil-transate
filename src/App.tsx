@@ -650,15 +650,15 @@ export default function App() {
   const isBusyJob = generatingVideo || reexporting;
 
   return (
-    <div className="min-h-screen bg-[#F8F9FB] text-[#111827]">
+    <div className="min-h-screen bg-[#0A0F1F] text-[#F7F3E9]">
       {/* Strictly 3-zone, single-row Top Bar Contract */}
-      <header className="sticky top-0 z-30 border-b border-[#E4E7EC] bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-[#D4AF37]/20 bg-[#0F162D]/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-8 px-4 sm:px-6">
           {/* Zone 1: Single text wordmark */}
           <button
             type="button"
             onClick={() => handleSwitchTab("dubbing")}
-            className="text-lg font-bold tracking-tight text-[#0F172A] whitespace-nowrap shrink-0 cursor-pointer"
+            className="font-display text-xl font-bold tracking-wide text-[#F0D27A] hover:text-[#F5DFA0] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             KuralStudio
           </button>
@@ -673,13 +673,13 @@ export default function App() {
               onClick={() => handleSwitchTab("dubbing")}
               className={`relative py-5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === "dubbing"
-                  ? "text-[#1D4ED8]"
-                  : "text-[#475467] hover:text-[#111827]"
+                  ? "text-[#F0D27A]"
+                  : "text-[#B8C2DC] hover:text-[#F7F3E9]"
               }`}
             >
               {isTa ? "வீடியோ டப்பிங்" : "Video Dubbing"}
               {activeTab === "dubbing" ? (
-                <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#1D4ED8]" />
+                <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#D4AF37]" />
               ) : null}
             </button>
 
@@ -688,13 +688,13 @@ export default function App() {
               onClick={() => handleSwitchTab("tts")}
               className={`relative py-5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === "tts"
-                  ? "text-[#1D4ED8]"
-                  : "text-[#475467] hover:text-[#111827]"
+                  ? "text-[#F0D27A]"
+                  : "text-[#B8C2DC] hover:text-[#F7F3E9]"
               }`}
             >
               {isTa ? "உரை → குரல்" : "Text to Speech"}
               {activeTab === "tts" ? (
-                <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#1D4ED8]" />
+                <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#D4AF37]" />
               ) : null}
             </button>
 
@@ -703,13 +703,13 @@ export default function App() {
               onClick={() => handleSwitchTab("sample")}
               className={`relative py-5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === "sample"
-                  ? "text-[#1D4ED8]"
-                  : "text-[#475467] hover:text-[#111827]"
+                  ? "text-[#F0D27A]"
+                  : "text-[#B8C2DC] hover:text-[#F7F3E9]"
               }`}
             >
               {isTa ? "மாதிரி ரீல்" : "Sample Reel"}
               {activeTab === "sample" ? (
-                <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#1D4ED8]" />
+                <span className="absolute inset-x-0 bottom-0 h-0.5 bg-[#D4AF37]" />
               ) : null}
             </button>
           </nav>
@@ -725,14 +725,14 @@ export default function App() {
                   ? "முழு KuralStudio வெப்சைட்டை HTML கோப்பாகப் பதிவிறக்கவும்"
                   : "Download the full KuralStudio website as one HTML file"
               }
-              className="inline-flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium text-[#475467] hover:bg-[#F2F4F7] hover:text-[#111827] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#2C3863] bg-[#0B1226] px-2.5 text-xs font-medium text-[#C8D0E4] hover:border-[#D4AF37]/50 hover:text-[#F0D27A] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {downloadingHtml ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#1D4ED8]" />
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#F0D27A]" />
               ) : htmlDownloaded ? (
-                <Check className="h-3.5 w-3.5 text-[#059669]" />
+                <Check className="h-3.5 w-3.5 text-[#34D399]" />
               ) : (
-                <FileCode2 className="h-3.5 w-3.5 text-[#1D4ED8]" />
+                <FileCode2 className="h-3.5 w-3.5 text-[#F0D27A]" />
               )}
               <span>
                 {downloadingHtml
@@ -752,7 +752,7 @@ export default function App() {
                 type="button"
                 disabled={downloadingVideo}
                 onClick={() => void handleDownloadVideo()}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#059669] px-4 text-xs font-medium text-white hover:bg-[#047857] disabled:opacity-65 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0D7A5F] px-4 text-xs font-semibold text-[#F7F3E9] hover:bg-[#0F8F6E] disabled:opacity-65 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {downloadingVideo ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -785,7 +785,7 @@ export default function App() {
                     void handleLoadSample();
                   }
                 }}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0F172A] px-4 text-xs font-medium text-white hover:bg-[#1E293B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#D4AF37] px-4 text-xs font-semibold text-[#0A0F1F] hover:bg-[#E5C158] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {activeTab === "tts" ? (
                   <>
@@ -809,7 +809,7 @@ export default function App() {
         {/* Workspace Intro + UI Language Switch */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
           <div>
-            <h1 className="text-2xl sm:text-[28px] font-bold tracking-tight text-[#0F172A] [text-wrap:balance]">
+            <h1 className="font-display text-2xl sm:text-[30px] font-bold tracking-tight text-[#F7F3E9] [text-wrap:balance]">
               {activeTab === "tts"
                 ? isTa
                   ? "தமிழ் & டங்க்லிஷ் வாய்ஸ் ஓவர்"
@@ -818,7 +818,7 @@ export default function App() {
                   ? "வீடியோ கேப்சன் → தமிழ் வாய்ஸ் ஓவர்"
                   : "Video Caption to Tamil Voiceover"}
             </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-[#475467] leading-relaxed">
+            <p className="mt-1.5 max-w-2xl text-sm text-[#B8C2DC] leading-relaxed">
               {activeTab === "tts"
                 ? isTa
                   ? "தமிழ் அல்லது Tanglish வரிகளை ஒட்டி, இயல்பான ரீல்ஸ் குரலில் WAV / MP3 வாய்ஸ் ஓவராகப் பெறுங்கள்."
@@ -830,14 +830,14 @@ export default function App() {
           </div>
 
           {/* UI Language Segmented Control (outside top bar) */}
-          <div className="flex items-center gap-1 rounded-lg bg-[#E9ECF1] p-1 self-start sm:self-auto shrink-0">
+          <div className="flex items-center gap-1 rounded-lg border border-[#232E52] bg-[#0B1226] p-1 self-start sm:self-auto shrink-0">
             <button
               type="button"
               onClick={() => setUiLang("ta")}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 uiLang === "ta"
-                  ? "bg-white text-[#111827] shadow-xs"
-                  : "text-[#475467] hover:text-[#111827]"
+                  ? "bg-[#D4AF37] text-[#0A0F1F] font-semibold"
+                  : "text-[#B8C2DC] hover:text-[#F7F3E9]"
               }`}
             >
               தமிழ்
@@ -847,8 +847,8 @@ export default function App() {
               onClick={() => setUiLang("en")}
               className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 uiLang === "en"
-                  ? "bg-white text-[#111827] shadow-xs"
-                  : "text-[#475467] hover:text-[#111827]"
+                  ? "bg-[#D4AF37] text-[#0A0F1F] font-semibold"
+                  : "text-[#B8C2DC] hover:text-[#F7F3E9]"
               }`}
             >
               English
@@ -884,7 +884,7 @@ export default function App() {
             </div>
 
             {/* Right Column: Script & Voiceover Timeline Studio */}
-            <div className="lg:col-span-7 xl:col-span-8 flex flex-col rounded-xl border border-[#E4E7EC] bg-white">
+            <div className="lg:col-span-7 xl:col-span-8 flex flex-col rounded-xl border border-[#D4AF37]/20 bg-[#121B36] shadow-[0_12px_36px_rgba(0,0,0,0.28)]">
               <div className="p-5 sm:p-6">
                 <VoiceControls
                   uiLang={uiLang}
@@ -900,18 +900,18 @@ export default function App() {
                 />
 
                 {/* Action Strip: Auto-read captions + summary metadata */}
-                <div className="flex flex-wrap items-center justify-between gap-3 py-4 border-b border-[#E4E7EC]">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#667085]">
-                    <span className="font-semibold text-[#111827]">
+                <div className="flex flex-wrap items-center justify-between gap-3 py-4 border-b border-[#232E52]">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#94A0C2]">
+                    <span className="font-semibold text-[#F7F3E9]">
                       {isTa ? "கேப்சன் வரிகள்" : "Caption timeline"}
                     </span>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true" className="text-[#6B79A3]">·</span>
                     <span className="font-mono tabular-nums">
                       {segments.length} {isTa ? "வரிகள்" : "segments"}
                     </span>
                     {detectedLanguage ? (
                       <>
-                        <span aria-hidden="true">·</span>
+                        <span aria-hidden="true" className="text-[#6B79A3]">·</span>
                         <span>{detectedLanguage}</span>
                       </>
                     ) : null}
@@ -921,7 +921,7 @@ export default function App() {
                     type="button"
                     disabled={!video || analyzing || uploading || isBusyJob}
                     onClick={() => video && void handleAnalyzeVideo(video)}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#1D4ED8]/30 bg-[#EFF6FF] px-3.5 text-xs font-medium text-[#1D4ED8] hover:bg-[#DBEAFE] disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#D4AF37]/40 bg-[#D4AF37]/12 px-3.5 text-xs font-medium text-[#F0D27A] hover:bg-[#D4AF37]/20 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     {analyzing ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -941,7 +941,7 @@ export default function App() {
                 </div>
 
                 {videoSummary ? (
-                  <p className="pt-3 text-xs text-[#475467] leading-relaxed">
+                  <p className="pt-3 text-xs text-[#B8C2DC] leading-relaxed">
                     {videoSummary}
                   </p>
                 ) : null}
@@ -949,7 +949,7 @@ export default function App() {
                 {error ? (
                   <div
                     role="alert"
-                    className="mt-4 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-xs text-[#B91C1C]"
+                    className="mt-4 rounded-lg border border-[#E11D48]/40 bg-[#3B0D1D] px-4 py-3 text-xs text-[#FECDD3]"
                   >
                     {error}
                   </div>
@@ -957,8 +957,8 @@ export default function App() {
 
                 {/* Live background job progress bar */}
                 {isBusyJob ? (
-                  <div className="mt-4 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3">
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#1E40AF]">
+                  <div className="mt-4 rounded-lg border border-[#D4AF37]/35 bg-[#172554]/60 px-4 py-3">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#F5DFA0]">
                       <span className="font-medium truncate">
                         {jobStage ||
                           (isTa ? "உருவாக்கப்படுகிறது..." : "Processing...")}
@@ -967,17 +967,17 @@ export default function App() {
                         {jobProgress}%
                       </span>
                     </div>
-                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#DBEAFE]">
+                    <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#232E52]">
                       <div
                         style={{ width: `${Math.max(4, jobProgress)}%` }}
-                        className="h-full rounded-full bg-[#1D4ED8] transition-all duration-300"
+                        className="h-full rounded-full bg-[#D4AF37] transition-all duration-300"
                       />
                     </div>
                   </div>
                 ) : null}
 
                 {statusMessage && !error && !isBusyJob ? (
-                  <div className="mt-4 rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-4 py-2.5 text-xs text-[#166534]">
+                  <div className="mt-4 rounded-lg border border-[#10B981]/35 bg-[#0B2E26] px-4 py-2.5 text-xs text-[#A7F3D0]">
                     {statusMessage}
                   </div>
                 ) : null}
@@ -989,12 +989,12 @@ export default function App() {
                       {[1, 2, 3].map((row) => (
                         <div
                           key={row}
-                          className="animate-pulse space-y-2.5 py-2 border-b border-[#F1F3F6]"
+                          className="animate-pulse space-y-2.5 py-2 border-b border-[#232E52]"
                         >
-                          <div className="h-3.5 w-36 rounded bg-[#E4E7EC]" />
+                          <div className="h-3.5 w-36 rounded bg-[#1E294D]" />
                           <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">
-                            <div className="h-14 rounded-lg bg-[#F1F3F6]" />
-                            <div className="h-14 rounded-lg bg-[#F1F3F6]" />
+                            <div className="h-14 rounded-lg bg-[#1E294D]/70" />
+                            <div className="h-14 rounded-lg bg-[#1E294D]/70" />
                           </div>
                         </div>
                       ))}
@@ -1022,18 +1022,18 @@ export default function App() {
               </div>
 
               {/* Generation, HD Quality & Audio Mix Bar */}
-              <div className="flex flex-col gap-4 border-t border-[#E4E7EC] bg-[#F8F9FB] px-5 sm:px-6 py-4 rounded-b-xl">
+              <div className="flex flex-col gap-4 border-t border-[#232E52] bg-[#0F162D] px-5 sm:px-6 py-4 rounded-b-xl">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   {/* Audio mix */}
                   <div className="flex flex-wrap items-center gap-3">
-                    <div className="flex items-center gap-1 rounded-lg bg-[#E9ECF1] p-1">
+                    <div className="flex items-center gap-1 rounded-lg border border-[#232E52] bg-[#0B1226] p-1">
                       <button
                         type="button"
                         onClick={() => setAudioMix("replace")}
                         className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                           audioMix === "replace"
-                            ? "bg-white text-[#111827] shadow-xs"
-                            : "text-[#475467] hover:text-[#111827]"
+                            ? "bg-[#D4AF37] text-[#0A0F1F] font-semibold"
+                            : "text-[#B8C2DC] hover:text-[#F7F3E9]"
                         }`}
                       >
                         {isTa ? "புதிய குரல் மட்டும்" : "Voiceover only"}
@@ -1044,8 +1044,8 @@ export default function App() {
                         onClick={() => setAudioMix("duck")}
                         className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-40 ${
                           audioMix === "duck"
-                            ? "bg-white text-[#111827] shadow-xs"
-                            : "text-[#475467] hover:text-[#111827]"
+                            ? "bg-[#D4AF37] text-[#0A0F1F] font-semibold"
+                            : "text-[#B8C2DC] hover:text-[#F7F3E9]"
                         }`}
                       >
                         {isTa ? "பின்னணி இசையுடன்" : "Keep BG audio"}
@@ -1053,7 +1053,7 @@ export default function App() {
                     </div>
 
                     {audioMix === "duck" ? (
-                      <div className="flex items-center gap-2 text-xs text-[#475467]">
+                      <div className="flex items-center gap-2 text-xs text-[#B8C2DC]">
                         <span>{isTa ? "அளவு" : "BG"}</span>
                         <input
                           type="range"
@@ -1062,7 +1062,7 @@ export default function App() {
                           step={0.01}
                           value={bgVolume}
                           onChange={(e) => setBgVolume(Number(e.target.value))}
-                          className="w-20 accent-[#1D4ED8] cursor-pointer"
+                          className="w-20 accent-[#D4AF37] cursor-pointer"
                         />
                         <span className="font-mono text-[11px] tabular-nums w-8">
                           {Math.round(bgVolume * 100)}%
@@ -1073,10 +1073,10 @@ export default function App() {
 
                   {/* Export Video Quality Selector */}
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-medium text-[#475467] whitespace-nowrap">
+                    <span className="text-xs font-medium text-[#B8C2DC] whitespace-nowrap">
                       {isTa ? "வீடியோ தரம்:" : "Quality:"}
                     </span>
-                    <div className="flex items-center gap-1 rounded-lg bg-[#E9ECF1] p-1">
+                    <div className="flex items-center gap-1 rounded-lg border border-[#232E52] bg-[#0B1226] p-1">
                       {QUALITY_OPTIONS.map((q) => (
                         <button
                           key={q.id}
@@ -1085,8 +1085,8 @@ export default function App() {
                           title={isTa ? q.hintTa : q.hintEn}
                           className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                             videoQuality === q.id
-                              ? "bg-white text-[#1D4ED8] shadow-xs"
-                              : "text-[#475467] hover:text-[#111827]"
+                              ? "bg-[#D4AF37] text-[#0A0F1F] font-semibold"
+                              : "text-[#B8C2DC] hover:text-[#F7F3E9]"
                           }`}
                         >
                           {isTa ? q.labelTa : q.labelEn}
@@ -1097,8 +1097,8 @@ export default function App() {
                 </div>
 
                 {/* Action Row: Re-export quality / Download / Generate */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E4E7EC]">
-                  <p className="text-xs text-[#667085]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#232E52]">
+                  <p className="text-xs text-[#94A0C2]">
                     {isTa
                       ? QUALITY_OPTIONS.find((q) => q.id === videoQuality)?.hintTa
                       : QUALITY_OPTIONS.find((q) => q.id === videoQuality)?.hintEn}
@@ -1113,7 +1113,7 @@ export default function App() {
                         type="button"
                         disabled={isBusyJob}
                         onClick={() => void handleReexportQuality(videoQuality)}
-                        className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#1D4ED8]/30 bg-[#EFF6FF] px-4 text-xs font-medium text-[#1D4ED8] hover:bg-[#DBEAFE] disabled:opacity-55 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-[#D4AF37]/40 bg-[#D4AF37]/12 px-4 text-xs font-medium text-[#F0D27A] hover:bg-[#D4AF37]/20 disabled:opacity-55 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         {reexporting ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1137,7 +1137,7 @@ export default function App() {
                         type="button"
                         disabled={downloadingVideo}
                         onClick={() => void handleDownloadVideo()}
-                        className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#059669] px-4 text-xs font-medium text-white hover:bg-[#047857] disabled:opacity-65 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#0D7A5F] px-4 text-xs font-semibold text-[#F7F3E9] hover:bg-[#0F8F6E] disabled:opacity-65 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         {downloadingVideo ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1167,7 +1167,7 @@ export default function App() {
                         analyzing
                       }
                       onClick={handleGenerateDubbedVideo}
-                      className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-5 text-xs font-medium text-white hover:bg-[#1E40AF] disabled:opacity-55 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#D4AF37] px-5 text-xs font-semibold text-[#0A0F1F] hover:bg-[#E5C158] disabled:opacity-55 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {generatingVideo ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
