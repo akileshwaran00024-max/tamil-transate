@@ -1,0 +1,6 @@
+{
+  "name": "KuralStudio",
+  "description": "Upload any video to automatically read on-screen captions and generate natural Tamil and Tanglish AI voiceover videos, plus standalone Tamil Text-to-Speech.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
